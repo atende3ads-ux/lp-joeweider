@@ -48,7 +48,7 @@ Pendências:
 - VSL: arquivo `acelerador-consultores/vsl.mp4` (1080p, 78 MB, comprimido do original de 569 MB do Drive) tocado pelo player nativo. Para produção, o ideal é um player dedicado (Vimeo, YouTube não listado, Bunny ou Cloudflare Stream): basta trocar `VSL_URL` por uma URL de embed. Falta inserir a duração (4min54), se for exibida.
 - Formulário: envia nome, WhatsApp, e-mail, respostas e as UTMs `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` ao Google Apps Script configurado em `FORM_ENDPOINT`; após a confirmação do endpoint, segue para a página de obrigado.
 - Logos da faixa "Experiência em organizações": versões monocromáticas (brancas) em `acelerador-consultores/logos/`, geradas a partir dos arquivos do Wikimedia Commons. Falta confirmar a autorização de uso das marcas com o cliente. Bloco de cases e depoimentos segue oculto até haver material aprovado.
-- WhatsApp: os CTAs gerais usam o link Spar da Fernanda. Na página de obrigado, o link direto para o mesmo destino é mantido quando existem respostas do formulário, pois o Spar não aceita substituir dinamicamente a mensagem; assim as respostas continuam preenchidas no WhatsApp.
+- WhatsApp: os CTAs gerais usam o link Spar da Fernanda. Na página de obrigado, o botão mantém o `href` do Spar; quando existem respostas do formulário, o clique registra o acesso ao Spar em segundo plano e abre o WhatsApp do mesmo destino com as respostas preenchidas, pois o Spar não aceita substituir dinamicamente a mensagem.
 - Rodapé: razão social, CNPJ, e-mail, telefone, Política de Privacidade e Termos marcados como [CONFIRMAR] na copy.
 
 ## Publicação no cPanel

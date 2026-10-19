@@ -1867,11 +1867,21 @@
   var preview = document.getElementById('wa-message-preview');
   preview.textContent = WHATSAPP_MENSAGEM;
   var wa = document.getElementById('wa');
-  wa.href = TEM_RESPOSTAS
-    ? 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(WHATSAPP_MENSAGEM)
-    : CONTATO_URL;
+  var whatsappComRespostas = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(WHATSAPP_MENSAGEM);
+  wa.href = CONTATO_URL;
   wa.target = '_blank'; wa.rel = 'noopener';
-  wa.addEventListener('click', function () { window.dataLayer.push({ event: 'whatsapp_click', page_slug: 'acelerador', cta_location: 'obrigado' }); });
+  wa.addEventListener('click', function (event) {
+    window.dataLayer.push({ event: 'whatsapp_click', page_slug: 'acelerador', cta_location: 'obrigado' });
+    if (!TEM_RESPOSTAS) return;
+
+    event.preventDefault();
+    try {
+      window.fetch(CONTATO_URL, { method: 'GET', mode: 'no-cors', redirect: 'manual', keepalive: true }).catch(function () {});
+    } catch (trackingError) {
+      /* A conversa continua mesmo quando o navegador bloqueia a requisição de rastreio. */
+    }
+    window.location.href = whatsappComRespostas;
+  });
 </script>
 </body>
 </html>
