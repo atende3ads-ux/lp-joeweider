@@ -46,10 +46,20 @@ Axon Acelerador de Negócios para consultores, instrutores e mentores, mantida e
 Pendências:
 
 - VSL: arquivo `acelerador-consultores/vsl.mp4` (1080p, 78 MB, comprimido do original de 569 MB do Drive) tocado pelo player nativo. Para produção, o ideal é um player dedicado (Vimeo, YouTube não listado, Bunny ou Cloudflare Stream): basta trocar `VSL_URL` por uma URL de embed. Falta inserir a duração (4min54), se for exibida.
-- Formulário: envia nome, WhatsApp, e-mail, respostas e as UTMs `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` ao Google Apps Script configurado em `FORM_ENDPOINT`; após a confirmação do endpoint, segue para a página de obrigado.
+- O formulário faz POST JSON para `api/lead.php`. A página de obrigado e o evento `lead_form_submit` dependem da confirmação do Make. O GitHub Pages serve apenas a prévia estática, sem PHP.
 - Logos da faixa "Experiência em organizações": versões monocromáticas (brancas) em `acelerador-consultores/logos/`, geradas a partir dos arquivos do Wikimedia Commons. Falta confirmar a autorização de uso das marcas com o cliente. Bloco de cases e depoimentos segue oculto até haver material aprovado.
 - WhatsApp: os CTAs gerais usam o link Spar da Fernanda. Na página de obrigado, o botão mantém o `href` do Spar; quando existem respostas do formulário, o clique registra o acesso ao Spar em segundo plano e abre o WhatsApp do mesmo destino com as respostas preenchidas, pois o Spar não aceita substituir dinamicamente a mensagem.
 - Rodapé: razão social, CNPJ, e-mail, telefone, Política de Privacidade e Termos marcados como [CONFIRMAR] na copy.
+
+### Configuração do formulário Axon no cPanel
+
+Use PHP 7.4 ou superior com cURL ou streams HTTP habilitados. A tarefa em `.cpanel.yml` copia `acelerador-consultores/.` para `acelerador/`, inclusive arquivos ocultos. Mantenha segredos e mocks fora da cópia de trabalho usada na publicação.
+
+1. Defina `MAKE_AXON_WEBHOOK_URL` no ambiente do PHP ou via `SetEnv MAKE_AXON_WEBHOOK_URL "URL_DO_WEBHOOK"` em configuração privada do Apache. Confirme que o PHP recebe a variável. Como alternativa, copie `api/make-config.example.php` para `/home2/hg3ads37/produto.joeweider.com.br/acelerador/api/make-config.php` diretamente no servidor. Preencha a chave homônima no array e restrinja a leitura ao usuário do PHP. O ambiente tem precedência. Deixe `APPS_SCRIPT_URL` comentado em produção.
+2. Permita que o PHP crie e grave em `/home2/hg3ads37/.axon-acelerador/`, acima da raiz pública. Se isso for inviável, garanta escrita em `acelerador/api/records/` e proteção por `.htaccess`. Confira que o Apache bloqueia acesso HTTP aos registros e à configuração. Preserve os registros entre publicações para manter a deduplicação.
+3. O backend tenta a planilha uma vez por ID, em multipart com as cinco UTMs e o telefone como preenchido. Falhas ficam no log do PHP para conferência manual. O Make recebe JSON com telefone normalizado, UTMs, página e gclid. O visitante pode repetir um envio que falhou com o mesmo ID. O 2xx confirma o recebimento pelo Make. Confira a entrega do WhatsApp no histórico do cenário.
+
+Para testes locais, configure **ambas** as URLs no arquivo ignorado para mocks locais e remova qualquer variável de ambiente que tenha precedência. Acesse `/?make_test=1` com a pasta da LP como raiz do servidor PHP. O parâmetro só marca o JSON. Usá-lo em produção pode gerar aviso real e linha na planilha.
 
 ## Publicação no cPanel
 

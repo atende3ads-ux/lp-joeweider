@@ -1833,7 +1833,7 @@
     @media (max-width: 960px) {
       /* Opções curtas em duas colunas para o passo parecer menor */
       .radio-grid:not(.radio-grid--1) { grid-template-columns: 1fr 1fr; }
-      .radio-grid:not(.radio-grid--1) .radio { padding: 12px 10px; gap: 8px; font-size: 15px; }
+      .radio-grid:not(.radio-grid--1) .radio { padding: 12px 10px; gap: 8px; font-size: 15px; overflow-wrap: anywhere; }
     }
     @media (min-width: 961px) { .only-mob { display: none !important; } }
   </style>
@@ -2251,19 +2251,18 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <p class="apply-lead rv">Conte um pouco sobre o seu momento profissional. As respostas ajudam o time Axon a entender em que estágio você está e se o programa faz sentido para o que pretende construir.</p>
 
     <div class="form-card rv d1" id="aplicacao">
-      <!-- O envio é feito ao Google Apps Script definido por FORM_ENDPOINT no script do final da página. -->
       <form id="lead-form" novalidate>
         <div class="steps-bar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
         <fieldset data-step="1">
           <span class="step-label">Passo 1 de 3 | Seu momento</span>
           <div class="q-block">
-            <legend>Qual é seu momento atual?</legend>
-            <div class="radio-grid" role="radiogroup"><label class="radio"><input type="radio" name="momento" value="Executivo ou gestor" required>Executivo ou gestor</label><label class="radio"><input type="radio" name="momento" value="Especialista">Especialista</label><label class="radio"><input type="radio" name="momento" value="Consultor">Consultor</label><label class="radio"><input type="radio" name="momento" value="Instrutor">Instrutor</label><label class="radio"><input type="radio" name="momento" value="Mentor">Mentor</label><label class="radio"><input type="radio" name="momento" value="Outro">Outro</label></div>
+            <legend id="q-momento">Qual é seu momento atual?</legend>
+            <div class="radio-grid" role="radiogroup" aria-labelledby="q-momento"><label class="radio"><input type="radio" name="momento" value="Executivo ou gestor" required>Executivo ou gestor</label><label class="radio"><input type="radio" name="momento" value="Especialista">Especialista</label><label class="radio"><input type="radio" name="momento" value="Consultor">Consultor</label><label class="radio"><input type="radio" name="momento" value="Instrutor">Instrutor</label><label class="radio"><input type="radio" name="momento" value="Mentor">Mentor</label><label class="radio"><input type="radio" name="momento" value="Outro">Outro</label></div>
           </div>
           <div class="q-block">
-            <legend>Qual é seu principal objetivo?</legend>
-            <div class="radio-grid radio-grid--1" role="radiogroup"><label class="radio"><input type="radio" name="objetivo" value="Iniciar uma nova carreira" required>Iniciar uma nova carreira</label><label class="radio"><input type="radio" name="objetivo" value="Construir renda paralela">Construir renda paralela</label><label class="radio"><input type="radio" name="objetivo" value="Viver da consultoria">Viver da consultoria</label><label class="radio"><input type="radio" name="objetivo" value="Profissionalizar meu negócio atual">Profissionalizar meu negócio atual</label><label class="radio"><input type="radio" name="objetivo" value="Escalar">Escalar</label></div>
+            <legend id="q-objetivo">Qual é seu principal objetivo?</legend>
+            <div class="radio-grid radio-grid--1" role="radiogroup" aria-labelledby="q-objetivo"><label class="radio"><input type="radio" name="objetivo" value="Iniciar uma nova carreira" required>Iniciar uma nova carreira</label><label class="radio"><input type="radio" name="objetivo" value="Construir renda paralela">Construir renda paralela</label><label class="radio"><input type="radio" name="objetivo" value="Viver da consultoria">Viver da consultoria</label><label class="radio"><input type="radio" name="objetivo" value="Profissionalizar meu negócio atual">Profissionalizar meu negócio atual</label><label class="radio"><input type="radio" name="objetivo" value="Escalar">Escalar</label></div>
           </div>
           <p class="form-err" role="alert">Responda às duas perguntas para continuar.</p>
           <div class="form-actions">
@@ -2274,12 +2273,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <fieldset data-step="2" hidden>
           <span class="step-label">Passo 2 de 3 | Seu negócio</span>
           <div class="q-block">
-            <legend>Você já vende consultoria, treinamento ou mentoria?</legend>
-            <div class="radio-grid radio-grid--1" role="radiogroup"><label class="radio"><input type="radio" name="ja_vende" value="Ainda não" required>Ainda não</label><label class="radio"><input type="radio" name="ja_vende" value="Já realizei alguns projetos">Já realizei alguns projetos</label><label class="radio"><input type="radio" name="ja_vende" value="Já tenho clientes">Já tenho clientes</label><label class="radio"><input type="radio" name="ja_vende" value="Tenho uma operação estruturada">Tenho uma operação estruturada</label></div>
+            <legend id="q-ja_vende">Você já vende consultoria, treinamento ou mentoria?</legend>
+            <div class="radio-grid radio-grid--1" role="radiogroup" aria-labelledby="q-ja_vende"><label class="radio"><input type="radio" name="ja_vende" value="Ainda não" required>Ainda não</label><label class="radio"><input type="radio" name="ja_vende" value="Já realizei alguns projetos">Já realizei alguns projetos</label><label class="radio"><input type="radio" name="ja_vende" value="Já tenho clientes">Já tenho clientes</label><label class="radio"><input type="radio" name="ja_vende" value="Tenho uma operação estruturada">Tenho uma operação estruturada</label></div>
           </div>
           <div class="q-block">
-            <legend>Qual é seu maior desafio hoje?</legend>
-            <div class="radio-grid" role="radiogroup"><label class="radio"><input type="radio" name="desafio" value="Definir nicho" required>Definir nicho</label><label class="radio"><input type="radio" name="desafio" value="Montar oferta">Montar oferta</label><label class="radio"><input type="radio" name="desafio" value="Criar método">Criar método</label><label class="radio"><input type="radio" name="desafio" value="Posicionamento">Posicionamento</label><label class="radio"><input type="radio" name="desafio" value="Conseguir clientes">Conseguir clientes</label><label class="radio"><input type="radio" name="desafio" value="Vendas">Vendas</label><label class="radio"><input type="radio" name="desafio" value="Profissionalizar">Profissionalizar</label><label class="radio"><input type="radio" name="desafio" value="Escalar">Escalar</label></div>
+            <legend id="q-desafio">Qual é seu maior desafio hoje?</legend>
+            <div class="radio-grid" role="radiogroup" aria-labelledby="q-desafio"><label class="radio"><input type="radio" name="desafio" value="Definir nicho" required>Definir nicho</label><label class="radio"><input type="radio" name="desafio" value="Montar oferta">Montar oferta</label><label class="radio"><input type="radio" name="desafio" value="Criar método">Criar método</label><label class="radio"><input type="radio" name="desafio" value="Posicionamento">Posicionamento</label><label class="radio"><input type="radio" name="desafio" value="Conseguir clientes">Conseguir clientes</label><label class="radio"><input type="radio" name="desafio" value="Vendas">Vendas</label><label class="radio"><input type="radio" name="desafio" value="Profissionalizar">Profissionalizar</label><label class="radio"><input type="radio" name="desafio" value="Escalar">Escalar</label></div>
           </div>
           <p class="form-err" role="alert">Responda às duas perguntas para continuar.</p>
           <div class="form-actions">
@@ -2296,13 +2295,13 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
           <div class="field">
             <label for="f-whatsapp">WhatsApp</label>
-            <input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" maxlength="16" required>
+            <input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required>
           </div>
           <div class="field">
             <label for="f-email">E-mail</label>
             <input type="email" id="f-email" name="email" autocomplete="email" required>
           </div>
-          <p class="form-err" role="alert">Preencha nome, WhatsApp e e-mail válidos para enviar.</p>
+          <p class="form-err" role="alert" tabindex="-1">Preencha nome, WhatsApp e e-mail válidos para enviar.</p>
           <div class="form-actions">
             <button type="submit" class="btn btn--full">Quero conversar com o Axon<span class="arr"><svg class="ico ico--s"><use href="#i-arrow"/></svg></span></button>
             <button type="button" class="btn-back" data-back>Voltar</button>
@@ -2350,7 +2349,6 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
 <script>
   /* ── Configuração ── */
-  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzwV0-R3zEvhqCzlycrhasmbX-dH5V4Wask8xtqPrIqiJgI16TH1xk-J4fDZs9BQV3b/exec';
   var VSL_URL = 'vsl.mp4';                  /* URL de incorporação da VSL (arquivo .mp4 hospedado, ex.: vsl.mp4, ou embed do YouTube/Vimeo). Vazio = player ainda sem vídeo. */
   var CONTATO_URL = 'https://spar.3ads.com.br/l/fernanda-comercial-zyfy';
   var OBRIGADO_URL = 'obrigado/';
@@ -2449,23 +2447,79 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       steps.forEach(function (s, idx) { s.hidden = idx !== i; });
       bars.forEach(function (b, idx) { b.classList.toggle('on', idx <= i); });
       pushDataLayer('form_step_view', { form_step: i + 1 });
-      if (scroll) document.getElementById('aplicacao').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (scroll) {
+        var heading = steps[i].querySelector('.step-label');
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
 
+    var sending = false;
+    var pending = null;
+    var submit = form.querySelector('[type=submit]');
+    var label = submit.firstChild.nodeValue;
+    var error = steps[2].querySelector('.form-err');
+    var choices = Array.from(form.querySelectorAll('input[type=radio]')).map(function (radio) {
+      return { input: radio, value: radio.value };
+    });
+
     function valid(step) {
-      var ok = true;
-      var names = {};
-      step.querySelectorAll('input').forEach(function (inp) {
-        if (inp.type === 'radio') { names[inp.name] = names[inp.name] || step.querySelector('input[name="' + inp.name + '"]:checked'); }
-        else if (!inp.checkValidity()) { ok = false; }
+      var message = step.querySelector('.form-err');
+      var bad = Array.from(step.querySelectorAll('input')).find(function (input) {
+        if (input.type === 'radio') {
+          return !choices.some(function (choice) {
+            return choice.input.name === input.name && choice.input.checked && choice.input.value === choice.value;
+          });
+        }
+        var value = input.value.trim();
+        if (input.name === 'nome' && Array.from(value).length < 2) {
+          message.textContent = 'Informe seu nome com pelo menos dois caracteres.';
+          return true;
+        }
+        if (input.name === 'whatsapp' && (!/^\+?[\d ().-]+$/.test(value) ||
+            !/^(?:55)?[1-9]{2}\d{8,9}$/.test(value.replace(/\D/g, '')))) {
+          message.textContent = 'Informe o WhatsApp com DDD e 8 ou 9 dígitos.';
+          return true;
+        }
+        if (input.name === 'email' && (!input.checkValidity() || !/@.+\..+$/.test(value) || /^\.|\.\.|\.@/.test(value))) {
+          message.textContent = 'Informe um e-mail válido.';
+          return true;
+        }
+        return false;
       });
-      Object.keys(names).forEach(function (n) { if (!names[n]) ok = false; });
-      step.querySelector('.form-err').classList.toggle('show', !ok);
-      if (!ok) {
-        var bad = Array.prototype.slice.call(step.querySelectorAll('input:not([type=radio])')).filter(function (i) { return !i.checkValidity(); })[0];
-        if (bad) bad.focus();
+      message.classList.toggle('show', !!bad);
+      if (bad) {
+        var index = steps.indexOf(step);
+        if (index !== current) show(index, false);
+        bad.focus();
+        bad.scrollIntoView({ block: 'center' });
       }
-      return ok;
+      return !bad;
+    }
+
+    function newId() {
+      if (window.crypto.randomUUID) return window.crypto.randomUUID();
+      var bytes = window.crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      return Array.from(bytes, function (byte, i) {
+        return ([4, 6, 8, 10].includes(i) ? '-' : '') + ('0' + byte.toString(16)).slice(-2);
+      }).join('');
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var test = params.get('make_test') === '1';
+    var pendingKey = 'axon_acelerador_pendente' + (test ? '_teste' : '');
+    function application() {
+      if (!pending) {
+        try { pending = JSON.parse(sessionStorage.getItem(pendingKey)); } catch (e) {}
+        if (!pending || !pending.lead_id || !pending.created_at) {
+          pending = { lead_id: newId(), created_at: new Date().toISOString() };
+          try { sessionStorage.setItem(pendingKey, JSON.stringify(pending)); } catch (e) {}
+        }
+      }
+      return pending;
     }
 
     form.querySelectorAll('[data-next]').forEach(function (b) {
@@ -2479,41 +2533,55 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     var started = false;
     form.addEventListener('change', function (e) {
       if (!started) { started = true; pushDataLayer('form_start', {}); }
+    });
+    form.addEventListener('input', function (e) {
       var err = e.target.closest('fieldset') && e.target.closest('fieldset').querySelector('.form-err');
       if (err) err.classList.remove('show');
     });
 
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      if (!valid(steps[current])) return;
-      var data = new FormData(form);
-      var params = new URLSearchParams(window.location.search);
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
-        data.append(key, params.get(key) || '');
+      if (sending || current !== 2 || !steps.every(valid)) return;
+      var data = Object.fromEntries(new FormData(form));
+      Object.assign(data, application(), { page_url: window.location.href, test: test });
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid'].forEach(function (key) {
+        data[key] = params.get(key) || '';
       });
-      var done = function () {
-        var respostas = {
-          momento: data.get('momento') || '',
-          objetivo: data.get('objetivo') || '',
-          ja_vende: data.get('ja_vende') || '',
-          desafio: data.get('desafio') || ''
-        };
-        try {
-          window.sessionStorage.setItem(RESPOSTAS_STORAGE_KEY, JSON.stringify(respostas));
-        } catch (storageError) {
-          /* Mantém o redirecionamento mesmo quando o navegador bloqueia o sessionStorage. */
-        }
-        pushDataLayer('lead_form_submit', respostas);
-        window.setTimeout(function () { window.location.href = OBRIGADO_URL; }, 350);
-      };
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn.disabled) return;
-      btn.disabled = true;
-      btn.setAttribute('aria-busy', 'true');
-      if (!FORM_ENDPOINT) { done(); return; }
-      fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
-        .catch(function () { btn.disabled = false; window.alert('Não foi possível enviar agora. Tente novamente ou fale com a equipe pelo WhatsApp.'); });
+
+      sending = true;
+      steps[2].disabled = true;
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      submit.firstChild.nodeValue = 'Enviando...';
+      var controller = new AbortController();
+      var timeout = window.setTimeout(function () { controller.abort(); }, 30000);
+      try {
+        var response = await fetch('api/lead.php', {
+          signal: controller.signal,
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      } catch (e) {
+        sending = false;
+        steps[2].disabled = false;
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
+        submit.firstChild.nodeValue = label;
+        error.textContent = 'Não foi possível enviar agora. Tente novamente ou fale com a equipe pelo WhatsApp.';
+        error.classList.add('show');
+        error.focus();
+        return;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+
+      var respostas = { momento: data.momento, objetivo: data.objetivo, ja_vende: data.ja_vende, desafio: data.desafio };
+      try {
+        sessionStorage.removeItem(pendingKey);
+        sessionStorage.setItem(RESPOSTAS_STORAGE_KEY, JSON.stringify(respostas));
+      } catch (e) { /* O redirecionamento também funciona sem armazenamento. */ }
+      pushDataLayer('lead_form_submit', respostas);
+      window.setTimeout(function () { window.location.href = OBRIGADO_URL; }, 350);
     });
   })();
 
@@ -2554,10 +2622,14 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
     var tel = document.getElementById('f-whatsapp');
     if (tel) tel.addEventListener('input', function () {
-      var d = tel.value.replace(/\D/g, '').slice(0, 11), o = d;
+      if (!/^\+?[\d ().-]*$/.test(tel.value)) return;
+      var d = tel.value.replace(/\D/g, '');
+      var international = d.length > 11 && d.startsWith('55');
+      if (international) d = d.slice(2);
+      var o = d;
       if (d.length > 2) o = '(' + d.slice(0, 2) + ') ' + d.slice(2);
       if (d.length > 6) o = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
-      tel.value = o;
+      tel.value = (international ? '+55 ' : '') + o;
     });
   })();
 

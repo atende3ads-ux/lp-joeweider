@@ -1,0 +1,3 @@
+<FilesMatch "^make-config">
+    Require all denied
+</FilesMatch>
