@@ -11,6 +11,7 @@ const OPTIONS = [
     'objetivo' => ['Iniciar uma nova carreira', 'Construir renda paralela', 'Viver da consultoria', 'Profissionalizar meu negócio atual', 'Escalar'],
     'ja_vende' => ['Ainda não', 'Já realizei alguns projetos', 'Já tenho clientes', 'Tenho uma operação estruturada'],
     'desafio' => ['Definir nicho', 'Montar oferta', 'Criar método', 'Posicionamento', 'Conseguir clientes', 'Vendas', 'Profissionalizar', 'Escalar'],
+    'renda_mensal' => ['Até R$ 3 mil/mês', 'R$ 3 mil a R$ 5 mil/mês', 'R$ 5 mil a R$ 10 mil/mês', 'R$ 10 mil a R$ 15 mil/mês', 'R$ 15 mil a R$ 20 mil/mês', 'R$ 20 mil a R$ 30 mil/mês', 'Acima de R$ 30 mil/mês'],
 ];
 const UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
@@ -72,7 +73,7 @@ function payload(array $input): array
     return $data;
 }
 
-function post(string $url, string $type, string $body, int $timeout, bool $keepPost): bool
+function post(string $url, string $type, string $body, int $timeout, bool $keepPost, bool $requireJsonOk = false): bool
 {
     if (!preg_match('~^https?://~i', $url)) {
         return false;
@@ -90,7 +91,8 @@ function post(string $url, string $type, string $body, int $timeout, bool $keepP
         $result = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
-        return $result !== false && $status >= 200 && $status < 300;
+        return $result !== false && $status >= 200 && $status < 300
+            && (!$requireJsonOk || (json_decode($result, true)['ok'] ?? null) === true);
     }
 
     // O Apps Script redireciona para leitura via GET. O Make precisa manter o POST.
@@ -116,7 +118,8 @@ function post(string $url, string $type, string $body, int $timeout, bool $keepP
             }
         }
         if (!$keepPost || $status < 300 || $status >= 400 || !$location) {
-            return $result !== false && $status >= 200 && $status < 300;
+            return $result !== false && $status >= 200 && $status < 300
+                && (!$requireJsonOk || (json_decode($result, true)['ok'] ?? null) === true);
         }
         if ($location[0] === '/') {
             $location = preg_replace('~^(https?://[^/]+).*~', '$1', $url) . $location;
@@ -136,7 +139,7 @@ function sendSheet(string $url, array $data): bool
     foreach (array_merge(['nome', 'whatsapp', 'email'], array_keys(OPTIONS), UTMS) as $key) {
         $body .= "--$boundary\r\nContent-Disposition: form-data; name=\"$key\"\r\n\r\n" . $data[$key] . "\r\n";
     }
-    return post($url, 'multipart/form-data; boundary=' . $boundary, $body . "--$boundary--\r\n", 8, false);
+    return post($url, 'multipart/form-data; boundary=' . $boundary, $body . "--$boundary--\r\n", 8, false, true);
 }
 
 function recordDirectory(): string
@@ -145,17 +148,14 @@ function recordDirectory(): string
     if ((is_dir($dir) || @mkdir($dir, 0700) || is_dir($dir)) && is_writable($dir)) {
         return $dir;
     }
-    $dir = __DIR__ . '/records';
-    if (!is_file($dir . '/.htaccess') || !is_writable($dir)) {
-        throw new RuntimeException();
-    }
-    return $dir;
+    throw new RuntimeException();
 }
 
 function saveRecord(string $path, array $record): void
 {
     $json = json_encode($record, JSON_THROW_ON_ERROR);
-    if (file_put_contents($path . '.tmp', $json) !== strlen($json) || !rename($path . '.tmp', $path)) {
+    if (file_put_contents($path . '.tmp', $json) !== strlen($json)
+        || !chmod($path . '.tmp', 0600) || !rename($path . '.tmp', $path)) {
         throw new RuntimeException();
     }
 }
@@ -186,7 +186,7 @@ try {
     }
     // O lock permanece até o fim da requisição, inclusive durante as chamadas externas.
     $record = is_file($path) ? json_decode(file_get_contents($path), true, 8, JSON_THROW_ON_ERROR)
-        : ['created_at' => $data['created_at'], 'sheet_attempted' => false, 'accepted' => false];
+        : ['created_at' => $data['created_at'], 'sheet_attempted' => false, 'accepted' => false, 'data' => $data];
     if ($record['accepted']) {
         respond(200, ['duplicate' => true]);
     }

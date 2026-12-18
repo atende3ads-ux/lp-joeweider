@@ -1387,7 +1387,9 @@
     .form-card .step-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #0B7F50; margin-bottom: 8px; }
     .form-card fieldset { border: 0; min-width: 0; }
     .form-card fieldset[hidden] { display: none; }
-    .form-card legend { font-size: 15px; font-weight: 600; color: var(--c-ink); letter-spacing: -.01em; margin-bottom: 10px; padding: 0; }
+    .form-card legend, .form-card .form-question { font-size: 15px; font-weight: 600; color: var(--c-ink); letter-spacing: -.01em; margin: 0 0 10px; padding: 0; }
+    .form-card .form-question { display: block; }
+    .form-card .required-mark { color: #C84343; }
     .form-card .q-block { margin-bottom: 22px; }
     .form-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
     .form-actions .btn { margin-top: 0; }
@@ -2264,7 +2266,19 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
             <legend id="q-objetivo">Qual é seu principal objetivo?</legend>
             <div class="radio-grid radio-grid--1" role="radiogroup" aria-labelledby="q-objetivo"><label class="radio"><input type="radio" name="objetivo" value="Iniciar uma nova carreira" required>Iniciar uma nova carreira</label><label class="radio"><input type="radio" name="objetivo" value="Construir renda paralela">Construir renda paralela</label><label class="radio"><input type="radio" name="objetivo" value="Viver da consultoria">Viver da consultoria</label><label class="radio"><input type="radio" name="objetivo" value="Profissionalizar meu negócio atual">Profissionalizar meu negócio atual</label><label class="radio"><input type="radio" name="objetivo" value="Escalar">Escalar</label></div>
           </div>
-          <p class="form-err" role="alert">Responda às duas perguntas para continuar.</p>
+          <div class="q-block" role="group" aria-labelledby="renda-mensal-label">
+            <p class="form-question" id="renda-mensal-label">Qual a sua faixa de renda mensal atual (somando todas as fontes)? <span aria-hidden="true" class="required-mark">*</span></p>
+            <div class="radio-grid radio-grid--1" role="radiogroup" aria-labelledby="renda-mensal-label">
+              <label class="radio"><input type="radio" name="renda_mensal" value="Até R$ 3 mil/mês" required>Até R$ 3 mil/mês</label>
+              <label class="radio"><input type="radio" name="renda_mensal" value="R$ 3 mil a R$ 5 mil/mês">R$ 3 mil a R$ 5 mil/mês</label>
+              <label class="radio"><input type="radio" name="renda_mensal" value="R$ 5 mil a R$ 10 mil/mês">R$ 5 mil a R$ 10 mil/mês</label>
+              <label class="radio"><input type="radio" name="renda_mensal" value="R$ 10 mil a R$ 15 mil/mês">R$ 10 mil a R$ 15 mil/mês</label>
+              <label class="radio"><input type="radio" name="renda_mensal" value="R$ 15 mil a R$ 20 mil/mês">R$ 15 mil a R$ 20 mil/mês</label>
+              <label class="radio"><input type="radio" name="renda_mensal" value="R$ 20 mil a R$ 30 mil/mês">R$ 20 mil a R$ 30 mil/mês</label>
+              <label class="radio"><input type="radio" name="renda_mensal" value="Acima de R$ 30 mil/mês">Acima de R$ 30 mil/mês</label>
+            </div>
+          </div>
+          <p class="form-err" role="alert">Responda às três perguntas para continuar.</p>
           <div class="form-actions">
             <button type="button" class="btn btn--full" data-next>Continuar<span class="arr"><svg class="ico ico--s"><use href="#i-arrow"/></svg></span></button>
           </div>
@@ -2306,7 +2320,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
             <button type="submit" class="btn btn--full">Quero conversar com o Axon<span class="arr"><svg class="ico ico--s"><use href="#i-arrow"/></svg></span></button>
             <button type="button" class="btn-back" data-back>Voltar</button>
           </div>
-          <p class="form-legal">Ao enviar os dados, você concorda com o tratamento das informações para atendimento da solicitação, conforme a <a href="#">Política de Privacidade</a>.</p>
+          <p class="form-legal">Usaremos as informações enviadas para entrar em contato sobre sua solicitação.</p>
         </fieldset>
       </form>
     </div>
@@ -2335,9 +2349,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       </div>
     </div>
     <div class="footer-bottom">
-      <!-- Pendente (copy marca [CONFIRMAR]): Razão social · CNPJ · E-mail · Telefone · link da Política de Privacidade · Termos (se aplicável) -->
       <span>© 2026 Instituto Axon</span>
-      <a href="#" style="color:var(--ink);font-weight:600;text-decoration:none">Política de Privacidade</a>
     </div>
   </div>
 </footer>
@@ -2580,8 +2592,14 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         sessionStorage.removeItem(pendingKey);
         sessionStorage.setItem(RESPOSTAS_STORAGE_KEY, JSON.stringify(respostas));
       } catch (e) { /* O redirecionamento também funciona sem armazenamento. */ }
-      pushDataLayer('lead_form_submit', respostas);
-      window.setTimeout(function () { window.location.href = OBRIGADO_URL; }, 350);
+      var redirected = false;
+      var redirect = function () {
+        if (redirected) return;
+        redirected = true;
+        window.location.href = OBRIGADO_URL;
+      };
+      pushDataLayer('form_submit', { eventCallback: redirect, eventTimeout: 2000 });
+      window.setTimeout(redirect, 2200);
     });
   })();
 
